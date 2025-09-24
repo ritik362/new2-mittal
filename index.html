@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mittal Polyfill - Premium Non Woven Fabric Manufacturer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="style.css">
+    <!-- <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"> -->
+     <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('img/fd84588b-ed67-40f4-b209-e0db6f368404.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .product-card {
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 3rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: var(--secondary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .sticky-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .swiper {
+            width: 100%;
+            height: 100%;
+        }
+
+        .swiper-slide {
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            margin: 1rem;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #1a2a6c, #2c3e50);
+            color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 40px;
+            gap: 40px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-heading {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .footer-heading:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #e74c3c;
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .contact-info i {
+            margin-right: 12px;
+            color: #e74c3c;
+            font-size: 18px;
+            margin-top: 3px;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .quick-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .quick-links a:hover {
+            color: #e74c3c;
+        }
+
+        .quick-links i {
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+        .footer-bottom {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px 40px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: #e74c3c;
+            transform: translateY(-3px);
+        }
+
+        .map-container {
+            margin-top: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 150px;
+            background: #2c3e50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                flex-direction: column;
+                padding: 30px;
+            }
+
+            .footer-section {
+                width: 100%;
+            }
+
+            .quick-links {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-bg {
+                background-attachment: scroll;
+            }
+
+            nav ul {
+                flex-direction: column;
+                background: var(--dark);
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                padding: 1rem;
+                display: none;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+        }
+     </style>
+    
+</head>
+
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-gray-900 text-white py-4 sticky top-0 z-50 shadow-lg sticky-header">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <!-- <img src="logo-placeholder.png" alt="Mittal Polyfill Logo" class="h-12 mr-3"> -->
+                <h1 class="text-2xl md:text-3xl font-bold">Mittal Polyfill</h1>
+            </div>
+            <nav class="hidden md:block">
+                <ul class="flex space-x-6">
+                    <li><a href="#home" class="nav-link hover:text-yellow-400 transition-colors">Home</a></li>
+                    <li><a href="#about" class="nav-link hover:text-yellow-400 transition-colors">About</a></li>
+                    <li><a href="#products" class="nav-link hover:text-yellow-400 transition-colors">Products</a></li>
+                    <li><a href="#why-us" class="nav-link hover:text-yellow-400 transition-colors">Why Us</a></li>
+                    <li><a href="#testimonials" class="nav-link hover:text-yellow-400 transition-colors">Testimonials</a></li>
+                    <li><a href="#contact" class="nav-link hover:text-yellow-400 transition-colors">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="md:hidden text-2xl">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg flex items-center text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">Premium Non Woven Fabric Solutions</h2>
+            <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">Your trusted partner for high-quality PP spunbond nonwoven fabric and eco-friendly solutions.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#contact" class="bg-yellow-500 text-gray-900 py-3 px-8 rounded-full hover:bg-yellow-600 transition-colors font-semibold">Get in Touch</a>
+                <a href="#products" class="border-2 border-white text-white py-3 px-8 rounded-full hover:bg-white hover:text-gray-900 transition-colors font-semibold">Our Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 md:py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800 section-title">Who We Are</h2>
+            <div class="flex flex-col md:flex-row gap-8 items-center">
+                <div class="md:w-1/2">
+                    <img src="img/agriculture-nonwovens.jpg" alt="Factory Image" class="rounded-lg shadow-lg w-full">
+                </div>
+                <div class="md:w-1/2">
+                    <p class="text-lg text-gray-700 mb-6">
+                        Mittal Polyfill is a leading manufacturer and exporter of PP spunbond nonwoven fabric, nonwoven bags, and agricultural solutions. With a focus on quality, innovation, and sustainability, we cater to diverse industries including retail, healthcare, agriculture, and furniture.
+                    </p>
+                    <p class="text-lg text-gray-700 mb-6">
+                        Our eco-friendly products, like reusable bags and biodegradable crop covers, help reduce plastic waste while meeting global standards.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-yellow-500">
+                            <h3 class="text-xl font-semibold mb-2">Our Mission</h3>
+                            <p class="text-gray-600">To lead the nonwoven industry with innovative, affordable, and eco-friendly solutions.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500">
+                            <h3 class="text-xl font-semibold mb-2">Our Vision</h3>
+                            <p class="text-gray-600">To make nonwoven fabric the go-to choice for sustainable solutions worldwide.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 md:py-20 bg-gray-100" data-aos="fade-up"
+     data-aos-duration="3000">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800 section-title">Our Products</h2>
+            <p class="text-lg text-center text-gray-700 mb-12 max-w-3xl mx-auto">We produce and distribute a wide variety of nonwoven goods to meet the needs of various industries. Among our main offerings are:</p>
+            
+            <h3 class="text-2xl md:text-3xl font-bold text-center mb-8 text-gray-800">PP Nonwoven Fabric</h3>
+            <p class="text-lg text-center text-gray-700 mb-12 max-w-3xl mx-auto">Our spunbond method ensures great strength and exceptional breathability in this adaptable, lightweight, and long-lasting PP nonwoven fabric. Agriculture, packaging, furniture, healthcare, and other industries all make extensive use of it.</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="product-card bg-white p-6 rounded-lg shadow-lg">
+                    <img src="img/7.png" alt="PP Nonwoven Fabric" class="w-full h-48 object-contain rounded-t-lg mb-4">
+                    <h3 class="text-xl font-semibold mb-2">PP Nonwoven Fabric</h3>
+                    <p class="text-gray-600 mb-4">Lightweight, durable, and breathable fabric for agriculture, packaging, and healthcare.</p>
+                    <a href="#contact" class="text-blue-600 hover:text-blue-800 font-semibold inline-flex items-center">Contact Now <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="product-card bg-white p-6 rounded-lg shadow-lg">
+                    <img src="img/13.png" alt="Nonwoven Bags" class="w-full h-48 object-contain rounded-t-lg mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Nonwoven Bags</h3>
+                    <p class="text-gray-600 mb-4">Reusable, stylish shopping and promotional bags for businesses.</p>
+                    <a href="#contact" class="text-blue-600 hover:text-blue-800 font-semibold inline-flex items-center">Contact Now <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="product-card bg-white p-6 rounded-lg shadow-lg">
+                    <img src="img/bopp-laminated-nonwoven bags.jpg" alt="Agricultural Nonwoven Fabric" class="w-full h-48 object-contain rounded-t-lg mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Agricultural Nonwoven Fabric</h3>
+                    <p class="text-gray-600 mb-4">Crop covers and weed control fabrics to boost farm yields.</p>
+                    <a href="#contact" class="text-blue-600 hover:text-blue-800 font-semibold inline-flex items-center">Contact Now <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="product-card bg-white p-6 rounded-lg shadow-lg">
+                    <img src="img/non woven rolls.png" alt="Mattress Nonwoven Fabric" class="w-full h-48 object-contain rounded-t-lg mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Mattress Nonwoven Fabric</h3>
+                    <p class="text-gray-600 mb-4">Durable and comfortable fabrics for bedding and furniture.</p>
+                    <a href="#contact" class="text-blue-600 hover:text-blue-800 font-semibold inline-flex items-center">Contact Now <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="product-card bg-white p-6 rounded-lg shadow-lg">
+                    <img src="img/medi dispo.png" alt="Nonwoven Weed Fabric" class="w-full h-48 object-contain rounded-t-lg mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Nonwoven Weed Fabric</h3>
+                    <p class="text-gray-600 mb-4">Effective weed control for landscaping and agriculture.</p>
+                    <a href="#contact" class="text-blue-600 hover:text-blue-800 font-semibold inline-flex items-center">Contact Now <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="product-card bg-white p-6 rounded-lg shadow-lg">
+                    <img src="img/table cloth.jpeg" alt="Custom Solutions" class="w-full h-48 object-contain rounded-t-lg mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Custom Solutions</h3>
+                    <p class="text-gray-600 mb-4">Tailored nonwoven products to meet your specific requirements.</p>
+                    <a href="#contact" class="text-blue-600 hover:text-blue-800 font-semibold inline-flex items-center">Contact Now <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-us" class="py-16 md:py-20" data-aos="fade-up"
+     data-aos-duration="3000">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800 section-title">Why Choose Mittal Polyfill?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-award text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Superior Quality</h3>
+                    <p class="text-gray-600">Reliability, quality, and service are more than just products when you pick Mittal Polyfill. Here's why our clients have faith in us.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-green-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-leaf text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Eco-Friendly Solutions</h3>
+                    <p class="text-gray-600">We support eco-friendly goods that lessen plastic waste, such as reusable nonwoven bags.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-red-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-globe-americas text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Global Reach</h3>
+                    <p class="text-gray-600">As an exporter, we provide our products to clients in many nations, guaranteeing prompt delivery and constant quality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 md:py-20 bg-gray-100" data-aos="fade-up"
+     data-aos-duration="3000">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800 section-title">What Our Clients Say</h2>
+            <div class="swiper testimonials-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-gray-300 rounded-full mr-4"><img src="download (2).jpeg" alt="" class="w-full h-full object-cover"></div>
+                                <div>
+                                    <h4 class="font-semibold">Rajesh Kumar</h4>
+                                    <p class="text-gray-600">Agriculture Business</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">"Mittal Polyfill's agricultural fabrics have significantly improved our crop yield while reducing maintenance costs. Highly recommended!"</p>
+                            <div class="flex mt-4 text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-gray-300 rounded-full mr-4"><img src="download (1).jpeg" alt=""  class="w-full h-full object-cover"></div>
+                                <div>
+                                    <h4 class="font-semibold">Priya Singh</h4>
+                                    <p class="text-gray-600">Retail Business</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">"The nonwoven bags we ordered are not only eco-friendly but also very durable. Our customers love them!"</p>
+                            <div class="flex mt-4 text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-gray-300 rounded-full mr-4"><img src="download.jpeg" alt=""  class="w-full h-full object-cover"></div>
+                                <div>
+                                    <h4 class="font-semibold">Amit Sharma</h4>
+                                    <p class="text-gray-600">Manufacturing Industry</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">"We've been using Mittal Polyfill's nonwoven fabrics for our furniture manufacturing and the quality has been consistently excellent."</p>
+                            <div class="flex mt-4 text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-20" data-aos="fade-up"
+     data-aos-duration="3000">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800 section-title">Contact Us</h2>
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="md:w-1/2">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-semibold mb-4">Get in Touch</h3>
+                        <form id="contactForm">
+                            <div class="mb-4">
+                                <input type="text" placeholder="Your Name" class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div class="mb-4">
+                                <input type="email" placeholder="Your Email" class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div class="mb-4">
+                                <input type="tel" placeholder="Your Phone" class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="mb-4">
+                                <textarea placeholder="Your Message" class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="bg-blue-600 text-white py-3 px-8 rounded-lg hover:bg-blue-700 transition-colors w-full font-semibold">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="bg-gray-800 text-white p-6 rounded-lg shadow-lg h-full">
+                        <h3 class="text-xl font-semibold mb-4">Contact Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt mt-1 mr-4 text-yellow-400"></i>
+                                <div>
+                                    <p class="font-semibold">Address</p>
+                                    <p>Plot No. 32-33, Sec-26, Industrial Area, Bhiwani - 127021, Haryana, India</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope mr-4 text-yellow-400"></i>
+                                <div>
+                                    <p class="font-semibold">Email</p>
+                                    <p>Email ID: shubham@mittalpolyfill.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone-alt mr-4 text-yellow-400"></i>
+                                <div>
+                                    <p class="font-semibold">Phone</p>
+                                    <p> +91 80535 15588</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <h4 class="font-semibold mb-2">Business Hours</h4>
+                            <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                            <p>Saturday: 9:00 AM - 1:00 PM</p>
+                            <p>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Footer -->
+    <footer class="footer mt-12" data-aos="fade-up"
+     data-aos-duration="3000">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="footer-heading">Our Office</h3>
+                <ul class="contact-info">
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <div>+91 8053 515 588</div>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <div>info@mittalpolyfill.com</div>
+                    </li>
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>Plot No. 32-33, Sec-26,<br>Industrial Area, Bhiwani - 127021,<br>Haryana, India</div>
+                    </li>
+                </ul>
+                
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3 class="footer-heading">Quick Links</h3>
+                <div class="quick-links">
+                    <a href="#home"><i class="fas fa-chevron-right"></i> Home</a>
+                    <a href="#about"><i class="fas fa-chevron-right"></i> About Us</a>
+                    <a href="#products"><i class="fas fa-chevron-right"></i> Products</a>
+                    <a href="#why-us"><i class="fas fa-chevron-right"></i> Why Choose Us</a>
+                    <a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3 class="footer-heading">Location</h3>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27999.10099930714!2d76.114583!3d28.794167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDQ3JzM5LjAiTiA3NsKwMDYnNTIuNSJF!5e0!3m2!1sen!2sin!4v16249661139!5m2!1sen!2sin" width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <p style="margin-top: 10px; font-size: 14px; color: #ddd;">
+                    Find us easily in Bhiwani Industrial Area
+                </p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2016-2023 Mittal Polyfill. All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize Swiper
+        const swiper = new Swiper('.testimonials-swiper', {
+            loop: true,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            autoplay: {
+                delay: 5000,
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 1,
+                    spaceBetween: 20,
+                },
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 30,
+                },
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 30,
+                },
+            }
+        });
+
+        // Back to top button
+        const backToTopButton = document.querySelector('.back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message. We will get back to you soon!');
+            this.reset();
+        });
+
+        // Sticky header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.sticky-header');
+            if (window.scrollY > 50) {
+                header.classList.add('bg-gray-900', 'shadow-lg');
+            } else {
+                header.classList.remove('bg-gray-900', 'shadow-lg');
+            }
+        });
+    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+  AOS.init();
+</script>
+</body>
+
+</html>
